@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GA10-220501097-AA10-EV01 - Documentación Técnica Avanzada</title>
+  <!-- Carga de Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Configuración de fuente y estilo base */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0d1117; /* Fondo oscuro (GitHub Dark) */
+      color: #c9d1d9; /* Texto claro */
+      line-height: 1.6;
+    }
+    .section-title {
+      position: relative;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      color: #58a6ff; /* Color de acento para títulos */
+      font-weight: 700;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 80px; /* Más ancho para el diseño extendido */
+      height: 4px; /* Más grueso */
+      background-color: #58a6ff;
+      border-radius: 9999px;
+    }
+    .card {
+      background-color: #161b22; /* Color de tarjeta ligeramente más oscuro */
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 25px rgba(88, 166, 255, 0.3); /* Sombra más pronunciada */
+    }
+    .text-detail {
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Encabezado Principal (Hero Section) - Énfasis en Arquitectura y Calidad -->
+<header class="bg-[#161b22] py-20 shadow-2xl">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white mb-4 leading-tight">
+      MANUAL TÉCNICO DE APLICACIÓN
+    </h1>
+    <p class="text-2xl sm:text-3xl text-[#8b949e] mb-8">
+      Evidencia de Producto: <span class="text-[#58a6ff] font-extrabold">GA10-220501097-AA10-EV01</span>
+    </p>
+    <p class="max-w-4xl mx-auto text-xl text-[#c9d1d9] mb-10">
+      Este portal constituye el **Manual Técnico del Software**, un artefacto fundamental que asegura la trazabilidad, mantenibilidad y escalabilidad del sistema. Contiene la especificación de la infraestructura, arquitectura y lógica de datos, esencial para los equipos de **DevOps y Mantenimiento**.
+    </p>
+    <a href="#contenidos" class="mt-8 inline-block bg-[#58a6ff] text-[#0d1117] font-bold py-4 px-10 rounded-xl text-lg shadow-2xl hover:bg-[#79c0ff] transition duration-300 transform hover:scale-105">
+      Acceder a la Documentación Core &darr;
+    </a>
+  </div>
+</header>
+
+<!-- Contenido Principal (Secciones del Manual) -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="contenidos">
+
+  <!-- Instalación y Entorno -->
+  <section class="mb-16">
+    <h2 class="text-4xl section-title" id="seccion-instalacion">1. Instalación, Prerrequisitos y Scripts de Despliegue</h2>
+    <div class="grid md:grid-cols-2 gap-8">
+
+      <!-- Prerrequisitos de Instalación (EXPANDIDO) -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Prerrequisitos del Sistema (Entorno Local)
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.276a1.2 1.2 0 010 1.764L16.5 19.5l-2.486-2.486M5.5 10.5h.01M5.5 14.5h.01M5.5 18.5h.01"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Requerimientos de hardware y software mínimos para la ejecución estable del entorno de desarrollo.
+        </p>
+        <ul class="list-disc list-inside space-y-2 text-md text-[#c9d1d9] pl-4">
+          <li><strong class="text-[#58a6ff]">Sistema Operativo:</strong> Distribución Linux (Preferente) o Windows 10/macOS.</li>
+          <li><strong class="text-[#58a6ff]">Contenedorización:</strong> **Docker Engine** (v20.10+) y Docker Compose (v2.0+) para orquestación de servicios.</li>
+          <li><strong class="text-[#58a6ff]">Entorno Backend:</strong> **JRE/JDK** (Java Runtime Environment / Development Kit) versión 17 o superior.</li>
+          <li><strong class="text-[#58a6ff]">Gestor de Bases de Datos:</strong> Cliente de **PostgreSQL** o servidor local (versión 14+).</li>
+          <li><strong class="text-[#58a6ff]">Dependencias:</strong> **Node.js** (v18+) y NPM (v9+) o Yarn (v1.22+) para el frontend.</li>
+        </ul>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Documento Detallado de Configuración de Ambiente &rarr;</a>
+      </div>
+
+      <!-- Scripts de Instalación (EXPANDIDO) -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Scripts de Instalación y Despliegue
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Instrucciones automatizadas para inicializar la base de datos, configurar variables de entorno y levantar los contenedores.
+        </p>
+        <div class="bg-[#0d1117] p-3 rounded-md text-sm mb-4">
+          <code class="text-[#79c0ff] block"># 1. Clonar y construir la imagen:</code>
+          <code class="text-[#79c0ff] block">git clone [REPO_URL]</code>
+          <code class="text-[#79c0ff] block">docker-compose build</code>
+          <code class="text-[#79c0ff] block"># 2. Levantar el ambiente:</code>
+          <code class="text-[#79c0ff] block">docker-compose up -d</code>
+        </div>
+        <p class="text-detail">
+          El script principal `setup.sh` se encarga de las migraciones iniciales (usando **Flyway** o **Liquibase**) y la carga de datos de prueba (seed data).
+        </p>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Ver/Descargar `setup.sh` &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Arquitectura y Estándares -->
+  <section class="mb-16">
+    <h2 class="text-4xl section-title" id="seccion-arquitectura">2. Arquitectura, Estándares y Componentes</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Frameworks y Estándares (EXPANDIDO) -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d] md:col-span-2">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Pila Tecnológica (Tech Stack) y Estándares de Codificación
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37a1.724 1.724 0 002.572-1.065z"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Detalle de las tecnologías principales, herramientas de testing, calidad y el modelo arquitectónico implementado.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+          <!-- Pila Tecnológica -->
+          <div>
+            <p class="font-bold text-[#58a6ff] mb-1">Pila Tecnológica Principal:</p>
+            <ul class="list-disc list-inside space-y-1 text-[#c9d1d9]">
+              <li>**Frontend:** React (Hooks & Context API) con TypeScript.</li>
+              <li>**Backend (API):** Spring Boot 3.x (Java) / NestJS (Node.js) bajo arquitectura **RESTful**.</li>
+              <li>**Persistencia:** PostgreSQL (RDS) y Redis (Caching).</li>
+              <li>**Diseño:** Tailwind CSS v3.x para responsive design.</li>
+            </ul>
+          </div>
+          <!-- Estándares y Herramientas -->
+          <div>
+            <p class="font-bold text-[#58a6ff] mb-1">Calidad y Estándares:</p>
+            <ul class="list-disc list-inside space-y-1 text-[#c9d1d9]">
+              <li>**Testing:** JUnit 5 (Backend) y Jest/RTL (Frontend).</li>
+              <li>**Integración Continua (CI/CD):** GitHub Actions / GitLab CI.</li>
+              <li>**Estándares:** Principios **SOLID** y Guías de Estilo (e.g., Google Style Guide para Java).</li>
+              <li>**Seguridad:** Implementación de OAuth 2.0 / JWT.</li>
+            </ul>
+          </div>
+        </div>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Revisión Completa de Estándares &rarr;</a>
+      </div>
+
+      <!-- Diagrama de Componentes -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Diagrama de Componentes (UML)
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 11a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2zM4 17a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1v-2z"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Representación del despliegue del sistema en módulos lógicos (Front, Back, Data) y su comunicación.
+        </p>
+        <div class="bg-[#0d1117] p-4 rounded-md text-center">
+          <p class="text-[#8b949e] text-sm italic">
+            [ Espacio para la imagen del Diagrama de Componentes ]
+          </p>
+          <p class="text-sm font-bold mt-2 text-[#79c0ff]">Arquitectura N-Capas (Presentación, Lógica de Negocio y Datos)</p>
+        </div>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Abrir Diagrama de Arquitectura &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Base de Datos y Casos de Uso -->
+  <section class="mb-16">
+    <h2 class="text-4xl section-title" id="seccion-datos-logica">3. Estructura de Datos y Lógica Funcional</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+
+      <!-- Diagrama de Casos de Uso -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Diagrama de Casos de Uso (UML)
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Modelado de la interacción de los **Actores** principales con el sistema y las funcionalidades disponibles (CRUD y Lógicas de Negocio).
+        </p>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Ver Requerimientos Funcionales &rarr;</a>
+      </div>
+
+      <!-- Modelo Entidad Relación (MER) -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Modelo Entidad Relación (MER)
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10M4 7h16M4 7l2.222-2.222a1 1 0 011.414 0L12 7l-4.222-4.222a1 1 0 01-1.414 0L4 7z"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Diseño conceptual y lógico de la base de datos, mostrando la estructura de las entidades, atributos y cardinalidad.
+        </p>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Descargar Diagrama Físico de BD &rarr;</a>
+      </div>
+
+      <!-- Diccionario de Datos -->
+      <div class="card p-6 rounded-xl shadow-lg border border-[#30363d]">
+        <h3 class="text-2xl font-semibold text-white mb-3 flex items-center">
+          Diccionario de Datos Detallado
+          <svg class="w-6 h-6 ml-2 text-[#58a6ff]" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.5v11m4-4h-4m-4 0h4m-4-4h8"></path></svg>
+        </h3>
+        <p class="text-detail mb-4">
+          Definición estricta de cada elemento de datos: nombre técnico, tipo, longitud, restricción (PK/FK) y propósito de negocio.
+        </p>
+        <a href="#" class="mt-4 text-[#58a6ff] font-medium hover:underline block text-sm">Acceder al Catálogo de Tablas &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conclusión y Citas Técnicas (NUEVA SECCIÓN) -->
+  <section class="mb-16 bg-[#161b22] p-8 rounded-xl shadow-lg border border-[#30363d]">
+    <h2 class="text-4xl section-title" id="seccion-conclusion">4. Alcance y Referencias Técnicas</h2>
+    <p class="text-[#8b949e] max-w-4xl mb-4">
+      El diseño y la implementación se adhirieron a las mejores prácticas de la industria, asegurando un producto de alta calidad y fácil mantenimiento. El repositorio de código fuente, los entornos de prueba y el sistema de seguimiento de errores (JIRA/Trello) se gestionan en las siguientes plataformas.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-4">
+      <a href="#" class="inline-block bg-[#0d1117] text-[#58a6ff] font-bold py-2 px-6 rounded-lg border border-[#58a6ff] hover:bg-[#58a6ff] hover:text-[#0d1117] transition duration-300">
+        Repositorio (GitHub/GitLab)
+      </a>
+      <a href="#" class="inline-block bg-[#0d1117] text-[#58a6ff] font-bold py-2 px-6 rounded-lg border border-[#58a6ff] hover:bg-[#58a6ff] hover:text-[#0d1117] transition duration-300">
+        Gestor de Tareas (JIRA/Trello)
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#161b22] py-8 border-t border-[#30363d]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-[#8b949e]">
+    <p>&copy; 2025 [Tu Nombre] | Proyecto de Desarrollo de Software con Estándares Profesionales. Evidencia GA10-220501097-AA10-EV01.</p>
+  </div>
+</footer>
+
+</body>
+</html>
